@@ -1,13 +1,14 @@
 # Portafolio · Jared Peter Valerio López
 
-Portafolio web y CV moderno desarrollado con **HTML5, CSS3 y JavaScript** puro, preparado para **GitHub Pages**.
+Portafolio web y CV moderno (sin foto, enfocado en diseño web y proyectos) desarrollado con **HTML5, CSS3 y JavaScript**, publicado con **GitHub Pages**.
 
 ## Características
-- Diseño **Dark Tech** con interruptor a **Modo Claro** (guardado en `localStorage`).
-- **Espacio automático para foto de perfil**: solo sube tu imagen como `assets/foto.jpg`.
-- **Botón de CV inteligente**: descarga `assets/CV-Jared-Valerio.pdf` si existe, o imprime una versión limpia de CV con `@media print`.
-- **Proyectos destacados**: **LicitLens (SOAPERU S.R.L.)** y **Shirogram**, con enlaces a demos en vivo y repositorios.
-- **Filtro interactivo de habilidades**, animaciones de scroll, efecto spotlight y copiado rápido de correo y Discord.
+- **Navegación flotante tipo cápsula** con barra de progreso de lectura y selector **Modo Oscuro / Claro**.
+- **Hero con panel interactivo estilo IDE** (`perfil.ts`, `stack.json`, `status.sh`).
+- **Proyectos destacados al inicio:** **LicitLens (SOAPERU S.R.L.)** y **Shirogram**, con enlaces a demos en vivo, presentación ejecutiva y repositorios.
+- **Bento Grid unificado** de Perfil, Aptitudes y Tech Stack con filtros por categoría.
+- **Trayectoria estilo CV en 2 columnas** + acceso directo al **CV moderno en 1 página** (`cv.html` y `assets/CV-Jared-Valerio.pdf`).
 
-## Sitio en vivo
-- GitHub Pages: `https://mizternox.github.io/portafolio/`
+## Enlaces en vivo
+- Portafolio: `https://mizternox.github.io/portafolio/`
+- CV online: `https://mizternox.github.io/portafolio/cv.html`

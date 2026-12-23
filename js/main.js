@@ -30,32 +30,30 @@
     });
   });
 
-  /* 3. Profile Photo Auto-Detection (assets/foto.jpg) */
-  const photoFrame = document.getElementById("photoFrame");
-  const profilePhoto = document.getElementById("profilePhoto");
-  if (profilePhoto && photoFrame) {
-    const markLoaded = () => {
-      if (profilePhoto.naturalWidth > 0) {
-        photoFrame.classList.add("has-photo");
-      }
-    };
-    profilePhoto.addEventListener("load", markLoaded);
-    profilePhoto.addEventListener("error", () => {
-      photoFrame.classList.remove("has-photo");
+  /* 3. Interactive IDE Tabs in Hero */
+  const ideTabs = document.querySelectorAll(".ide-tab");
+  const idePanels = document.querySelectorAll(".ide-panel");
+
+  ideTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const target = tab.dataset.tab;
+      ideTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle("active", active);
+        t.setAttribute("aria-selected", String(active));
+      });
+      idePanels.forEach((panel) => {
+        panel.classList.toggle("active", panel.dataset.panel === target);
+      });
     });
-    if (profilePhoto.complete) {
-      markLoaded();
-    }
-  }
+  });
 
   /* 4. Interactive Spotlight on Cards */
   document.querySelectorAll(".spotlight-card").forEach((card) => {
     card.addEventListener("mousemove", (event) => {
       const rect = card.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      card.style.setProperty("--mouse-x", `${x}px`);
-      card.style.setProperty("--mouse-y", `${y}px`);
+      card.style.setProperty("--mouse-x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--mouse-y", `${event.clientY - rect.top}px`);
     });
   });
 
@@ -71,18 +69,26 @@
           }
         });
       },
-      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.1, rootMargin: "0px 0px -30px 0px" }
     );
     revealElements.forEach((el) => observer.observe(el));
   } else {
     revealElements.forEach((el) => el.classList.add("visible"));
   }
 
-  /* 6. Active Nav Link on Scroll */
+  /* 6. Scroll Progress Bar & Active Nav Link */
+  const scrollProgress = document.getElementById("scrollProgress");
   const sections = document.querySelectorAll("main section[id]");
   const navItems = document.querySelectorAll(".nav-link");
-  const updateActiveNav = () => {
-    const scrollPos = window.scrollY + 140;
+
+  const onScroll = () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (scrollProgress && docHeight > 0) {
+      scrollProgress.style.width = `${Math.min(100, (scrollTop / docHeight) * 100)}%`;
+    }
+
+    const scrollPos = scrollTop + 150;
     let currentId = "";
     sections.forEach((sec) => {
       if (scrollPos >= sec.offsetTop) {
@@ -93,12 +99,13 @@
       link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
     });
   };
-  window.addEventListener("scroll", updateActiveNav, { passive: true });
-  updateActiveNav();
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 
   /* 7. Skill Category Filter */
   const filterButtons = document.querySelectorAll(".filter-btn");
-  const skillCards = document.querySelectorAll(".skill-card");
+  const skillTiles = document.querySelectorAll(".skill-tile");
   filterButtons.forEach((btn) => {
     btn.addEventListener("click", () => {
       const filter = btn.dataset.filter;
@@ -107,9 +114,9 @@
         b.classList.toggle("active", active);
         b.setAttribute("aria-selected", String(active));
       });
-      skillCards.forEach((card) => {
-        const match = filter === "all" || card.dataset.category === filter;
-        card.classList.toggle("hidden", !match);
+      skillTiles.forEach((tile) => {
+        const match = filter === "all" || tile.dataset.category === filter;
+        tile.classList.toggle("hidden", !match);
       });
     });
   });
@@ -138,29 +145,7 @@
     });
   });
 
-  /* 9. Download PDF CV (if uploaded in assets/CV-Jared-Valerio.pdf) or Print Modern CV */
-  const handleCvAction = async () => {
-    const pdfPath = "assets/CV-Jared-Valerio.pdf";
-    try {
-      const response = await fetch(pdfPath, { method: "HEAD" });
-      if (response.ok) {
-        const link = document.createElement("a");
-        link.href = pdfPath;
-        link.download = "CV-Jared-Valerio.pdf";
-        link.click();
-        return;
-      }
-    } catch {
-      // Fallback to print view when running locally via file:// or when PDF is not yet added
-    }
-    window.print();
-  };
-
-  document.querySelectorAll(".print-cv-btn").forEach((btn) => {
-    btn.addEventListener("click", handleCvAction);
-  });
-
-  /* 10. Dynamic Year */
+  /* 9. Dynamic Year */
   const yearEl = document.getElementById("currentYear");
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());

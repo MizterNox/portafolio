@@ -6,12 +6,12 @@
   <title>Jared Valerio · Desarrollador Web &amp; Ingeniería de Software con IA</title>
   <meta
     name="description"
-    content="Portafolio y CV interactivo de Jared Peter Valerio López — Desarrollador Web y estudiante de 5to ciclo de Ingeniería de Software con Inteligencia Artificial en SENATI."
+    content="Portafolio y CV moderno de Jared Peter Valerio López — Desarrollador Web y estudiante de 5to ciclo de Ingeniería de Software con Inteligencia Artificial en SENATI."
   />
   <meta property="og:title" content="Jared Valerio · Desarrollador Web &amp; Software con IA" />
   <meta
     property="og:description"
-    content="Proyectos web reales como LicitLens y Shirogram, experiencia técnica, stack y contacto."
+    content="Proyectos web reales en producción (LicitLens, Shirogram), stack técnico, trayectoria y CV descargable."
   />
   <meta property="og:type" content="website" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -23,66 +23,70 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
+  <!-- Scroll Reading Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <!-- Ambient Background -->
   <div class="bg-grid" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
   <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
 
-  <!-- Navigation -->
-  <header class="navbar" id="navbar">
-    <div class="container nav-inner">
-      <a href="#inicio" class="brand" aria-label="Inicio - Jared Valerio">
-        <span class="brand-mark">JV</span>
-        <span class="brand-text">Jared<span class="accent">.dev</span></span>
-      </a>
+  <!-- Floating Pill Navigation -->
+  <header class="navbar-wrap" id="navbar">
+    <div class="container">
+      <div class="nav-pill">
+        <a href="#inicio" class="brand" aria-label="Inicio - Jared Valerio">
+          <span class="brand-mark">JV</span>
+          <span class="brand-text">Jared<span class="accent">.dev</span></span>
+        </a>
 
-      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
-        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
-        <a href="#proyectos" class="nav-link">Proyectos</a>
-        <a href="#habilidades" class="nav-link">Habilidades</a>
-        <a href="#trayectoria" class="nav-link">Trayectoria</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
-      </nav>
+        <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+          <a href="#proyectos" class="nav-link">Proyectos</a>
+          <a href="#perfil-stack" class="nav-link">Perfil &amp; Stack</a>
+          <a href="#trayectoria" class="nav-link">Trayectoria</a>
+          <a href="#contacto" class="nav-link">Contacto</a>
+        </nav>
 
-      <div class="nav-actions">
-        <button
-          type="button"
-          class="icon-btn"
-          id="themeToggle"
-          aria-label="Cambiar tema claro/oscuro"
-          title="Cambiar tema"
-        >
-          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="4"></circle>
-            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
-          </svg>
-          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
-        </button>
+        <div class="nav-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="themeToggle"
+            aria-label="Cambiar tema claro/oscuro"
+            title="Cambiar tema"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
 
-        <button type="button" class="btn btn-sm btn-outline print-cv-btn" id="printCvNav">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
-          </svg>
-          <span>CV</span>
-        </button>
+          <a href="assets/CV-Jared-Valerio.pdf" download="CV-Jared-Valerio.pdf" class="btn btn-sm btn-primary nav-cv-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>CV PDF</span>
+          </a>
 
-        <button
-          type="button"
-          class="icon-btn menu-toggle"
-          id="menuToggle"
-          aria-label="Abrir menú"
-          aria-expanded="false"
-        >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
-        </button>
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menuToggle"
+            aria-label="Abrir menú"
+            aria-expanded="false"
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   </header>
@@ -97,16 +101,15 @@
             <span>Disponible para proyectos web &amp; prácticas TI</span>
           </div>
 
-          <p class="hero-kicker">Hola, soy</p>
           <h1 class="hero-title">
             Jared Peter <span class="gradient-text">Valerio López</span>
           </h1>
           <p class="hero-role">
-            Desarrollador Web &amp; Estudiante de Ingeniería de Software con IA
+            Desarrollador Web · Ingeniería de Software con IA
           </p>
 
           <p class="hero-summary">
-            Curso el <strong>5to ciclo en SENATI</strong> (Chiclayo, Perú) y diseño aplicaciones web modernas, rápidas y centradas en el usuario. Combino <strong>creatividad en diseño web</strong> con ingeniería práctica para transformar necesidades reales de negocio en productos digitales funcionales.
+            Estudiante de <strong>5to ciclo en SENATI</strong> (Chiclayo, Perú). Construyo aplicaciones web modernas, claras y funcionales que combinan <strong>diseño UI creativo</strong> con soluciones reales en producción.
           </p>
 
           <div class="hero-cta">
@@ -117,169 +120,113 @@
                 <polyline points="12 5 19 12 12 19"></polyline>
               </svg>
             </a>
-            <a href="#contacto" class="btn btn-secondary">
-              <span>Contactarme</span>
-            </a>
-            <button type="button" class="btn btn-ghost print-cv-btn" id="printCvHero">
+            <a href="assets/CV-Jared-Valerio.pdf" download="CV-Jared-Valerio.pdf" class="btn btn-secondary">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                 <polyline points="14 2 14 8 20 8"></polyline>
                 <line x1="12" y1="18" x2="12" y2="12"></line>
                 <polyline points="9 15 12 18 15 15"></polyline>
               </svg>
-              <span>Descargar / Imprimir CV</span>
+              <span>Descargar CV</span>
+            </a>
+            <a href="cv.html" class="btn btn-ghost">Ver CV online ↗</a>
+          </div>
+
+          <div class="hero-quick-links">
+            <a href="https://github.com/MizterNox" target="_blank" rel="noopener noreferrer" class="quick-link" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="https://wa.me/51943718943?text=Hola%20Jared%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo." target="_blank" rel="noopener noreferrer" class="quick-link" aria-label="WhatsApp">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+              </svg>
+              <span>WhatsApp</span>
+            </a>
+            <a href="mailto:jaredvalerio2006@gmail.com" class="quick-link" aria-label="Correo">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+              <span>Correo</span>
+            </a>
+            <button type="button" class="quick-link copy-btn" data-copy="mizternox" data-label="Usuario de Discord copiado">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+              </svg>
+              <span>Discord: mizternox</span>
             </button>
           </div>
-
-          <div class="hero-metrics">
-            <div class="metric">
-              <span class="metric-value">5to Ciclo</span>
-              <span class="metric-label">Ing. de Software con IA · SENATI</span>
-            </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric">
-              <span class="metric-value">Web + IA</span>
-              <span class="metric-label">React, JS, Python &amp; Java</span>
-            </div>
-            <div class="metric-divider" aria-hidden="true"></div>
-            <div class="metric">
-              <span class="metric-value">Chiclayo, PE</span>
-              <span class="metric-label">Remoto &amp; Presencial</span>
-            </div>
-          </div>
         </div>
 
-        <!-- Profile Photo & Live Card -->
+        <!-- Interactive IDE Panel (replaces photo slot) -->
         <div class="hero-visual reveal" style="--delay: 120ms;">
-          <div class="profile-card spotlight-card">
-            <div class="profile-card-glow" aria-hidden="true"></div>
-            <div class="photo-frame" id="photoFrame">
-              <!-- Cuando subas tu foto, guárdala como assets/foto.jpg y aparecerá automáticamente aquí -->
-              <img
-                src="assets/foto.jpg"
-                alt="Foto de perfil de Jared Peter Valerio López"
-                class="profile-photo"
-                id="profilePhoto"
-              />
-              <div class="photo-placeholder" id="photoPlaceholder" aria-hidden="true">
-                <div class="placeholder-ring"></div>
-                <span class="placeholder-initials">JV</span>
-                <span class="placeholder-hint">Espacio para tu foto · assets/foto.jpg</span>
+          <div class="ide-window spotlight-card">
+            <div class="ide-topbar">
+              <div class="browser-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <div class="ide-tabs" role="tablist" aria-label="Vistas de perfil en código">
+                <button type="button" class="ide-tab active" data-tab="perfil" role="tab" aria-selected="true">perfil.ts</button>
+                <button type="button" class="ide-tab" data-tab="stack" role="tab" aria-selected="false">stack.json</button>
+                <button type="button" class="ide-tab" data-tab="proyectos" role="tab" aria-selected="false">status.sh</button>
               </div>
             </div>
 
-            <div class="profile-meta">
-              <div class="profile-header-row">
-                <div>
-                  <h2 class="profile-name">Jared Valerio</h2>
-                  <p class="profile-handle">@MizterNox · Chiclayo, Perú</p>
-                </div>
-                <span class="badge-live">2026</span>
-              </div>
+            <div class="ide-body">
+              <!-- Tab 1: perfil.ts -->
+              <pre class="ide-panel active" data-panel="perfil"><code><span class="c-muted">// Perfil profesional · 2026</span>
+<span class="c-key">export const</span> <span class="c-var">jared</span> = {
+  nombre: <span class="c-str">"Jared Peter Valerio López"</span>,
+  alias: <span class="c-str">"@MizterNox"</span>,
+  carrera: <span class="c-str">"Ing. de Software con IA"</span>,
+  institucion: <span class="c-str">"SENATI"</span>,
+  ciclo: <span class="c-num">5</span>,
+  foco: [<span class="c-str">"Desarrollo Web"</span>, <span class="c-str">"Diseño UI"</span>, <span class="c-str">"IA"</span>],
+  ubicacion: <span class="c-str">"Chiclayo, Perú"</span>,
+  disponible: <span class="c-bool">true</span>
+};</code></pre>
 
-              <div class="profile-tags">
-                <span class="chip">Desarrollo Web</span>
-                <span class="chip">Diseño UI</span>
-                <span class="chip">Software &amp; IA</span>
-              </div>
+              <!-- Tab 2: stack.json -->
+              <pre class="ide-panel" data-panel="stack"><code>{
+  <span class="c-var">"frontend"</span>: [
+    <span class="c-str">"HTML5"</span>, <span class="c-str">"CSS3"</span>, <span class="c-str">"JavaScript"</span>, <span class="c-str">"React"</span>
+  ],
+  <span class="c-var">"backend_y_ia"</span>: [
+    <span class="c-str">"Python"</span>, <span class="c-str">"Java"</span>, <span class="c-str">"Node.js"</span>, <span class="c-str">"PostgreSQL"</span>
+  ],
+  <span class="c-var">"cloud_y_flujo"</span>: [
+    <span class="c-str">"Git"</span>, <span class="c-str">"GitHub"</span>, <span class="c-str">"Supabase"</span>, <span class="c-str">"Cloudflare"</span>
+  ]
+}</code></pre>
 
-              <div class="profile-code-snippet">
-                <code><span class="c-key">const</span> <span class="c-var">perfil</span> = { foco: <span class="c-str">"Web &amp; UI"</span>, ciclo: <span class="c-num">5</span> };</code>
-              </div>
+              <!-- Tab 3: status.sh -->
+              <pre class="ide-panel" data-panel="proyectos"><code><span class="c-prompt">$</span> jared status --produccion
+
+<span class="c-ok">✔</span> <span class="c-var">LicitLens</span>     → SOAPERU S.R.L. <span class="c-muted">(En vivo)</span>
+<span class="c-ok">✔</span> <span class="c-var">Shirogram</span>     → Red Social Full-Stack <span class="c-muted">(MVP)</span>
+<span class="c-ok">✔</span> <span class="c-var">Prácticas TI</span>  → Dic 2025 – Actual
+<span class="c-prompt">→</span> <span class="c-str">Listo para nuevos retos web</span><span class="cursor">▋</span></code></pre>
+            </div>
+
+            <div class="ide-statusbar">
+              <span><i class="status-mini-dot"></i> main</span>
+              <span>UTF-8 · Chiclayo, PE</span>
+              <span>SENATI · 5to Ciclo</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About / Modern CV Bento Section -->
-    <section class="section" id="sobre-mi">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">01 · Perfil Profesional</span>
-          <h2 class="section-title">Un CV moderno con enfoque en producto</h2>
-          <p class="section-subtitle">
-            Me motiva construir interfaces claras, atractivas y funcionales, aprendiendo continuamente y aportando valor real al equipo.
-          </p>
-        </div>
-
-        <div class="bento-grid">
-          <article class="bento-card bento-wide spotlight-card reveal">
-            <div class="card-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
-                <circle cx="12" cy="7" r="4"></circle>
-              </svg>
-            </div>
-            <h3>Sobre mí</h3>
-            <p>
-              Soy estudiante de <strong>Ingeniería de Software con Inteligencia Artificial en SENATI</strong> (desde agosto de 2024). Mi principal enfoque es el <strong>desarrollo web</strong>: disfruto cuidar tanto la arquitectura técnica como la experiencia visual y la creatividad en cada interfaz.
-            </p>
-            <p>
-              Actualmente realizo prácticas profesionales donde combino desarrollo de soluciones web reales, gestión de requerimientos técnicos y elaboración de reportes. Destaco por mi actitud proactiva, rápida adaptación y facilidad para trabajar en equipo.
-            </p>
-          </article>
-
-          <article class="bento-card spotlight-card reveal" style="--delay: 80ms;">
-            <div class="card-icon card-icon-cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
-                <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
-              </svg>
-            </div>
-            <h3>Formación</h3>
-            <p class="bento-highlight">SENATI · Chiclayo, Lambayeque</p>
-            <p class="bento-muted">Ingeniería de Software con IA</p>
-            <span class="bento-pill">Ago 2024 – En curso (5to Ciclo)</span>
-          </article>
-
-          <article class="bento-card spotlight-card reveal" style="--delay: 140ms;">
-            <div class="card-icon card-icon-violet">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="10"></circle>
-                <line x1="2" y1="12" x2="22" y2="12"></line>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
-              </svg>
-            </div>
-            <h3>Datos clave</h3>
-            <ul class="mini-list">
-              <li><strong>Ubicación:</strong> Chiclayo, Perú</li>
-              <li><strong>Idioma:</strong> Español (Nativo)</li>
-              <li><strong>Modalidad:</strong> Presencial / Remoto</li>
-              <li><strong>GitHub:</strong> @MizterNox</li>
-            </ul>
-          </article>
-
-          <article class="bento-card bento-wide spotlight-card reveal" style="--delay: 180ms;">
-            <div class="card-icon card-icon-emerald">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-              </svg>
-            </div>
-            <h3>Aptitudes y habilidades blandas</h3>
-            <div class="soft-skills-grid">
-              <span class="soft-pill">Resolución de problemas</span>
-              <span class="soft-pill">Aprendizaje continuo</span>
-              <span class="soft-pill">Puntualidad y responsabilidad</span>
-              <span class="soft-pill">Organización</span>
-              <span class="soft-pill">Orientación al cliente</span>
-              <span class="soft-pill">Trabajo en equipo</span>
-              <span class="soft-pill">Comunicación efectiva</span>
-              <span class="soft-pill">Atención al detalle UI</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects Section -->
+    <!-- 01. Featured Projects (First main section!) -->
     <section class="section" id="proyectos">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">02 · Proyectos Destacados</span>
+          <span class="section-tag">01 · Proyectos Destacados</span>
           <h2 class="section-title">Soluciones web reales y en producción</h2>
           <p class="section-subtitle">
-            Proyectos desarrollados este año combinando diseño moderno, arquitectura full-stack y despliegue en la nube.
+            Aplicaciones completas diseñadas y desplegadas este año, cuidando tanto la experiencia visual como la arquitectura técnica.
           </p>
         </div>
 
@@ -325,13 +272,13 @@
               </div>
               <h3 class="project-title">LicitLens · SOAPERU S.R.L.</h3>
               <p class="project-desc">
-                Aplicación web full-stack desarrollada para mi empresa (<strong>SOAPERU S.R.L.</strong>) orientada a consultar procesos de contratación pública en Perú, aplicar filtros avanzados y calcular automáticamente su afinidad con servicios tecnológicos mediante reglas de negocio.
+                Plataforma web full-stack desarrollada para <strong>SOAPERU S.R.L.</strong> que consulta procesos de contratación pública en Perú, aplica filtros avanzados y calcula su afinidad con servicios de tecnología mediante reglas automatizadas.
               </p>
 
               <ul class="project-highlights">
-                <li>Interfaz moderna y responsiva orientada a análisis rápido de oportunidades.</li>
+                <li>Interfaz moderna y responsiva orientada a análisis ágil de oportunidades.</li>
                 <li>Backend con API REST y persistencia en PostgreSQL desplegada en la nube.</li>
-                <li>Presentación ejecutiva interactiva diseñada para toma de decisiones.</li>
+                <li>Incluye presentación ejecutiva web para la toma de decisiones del equipo.</li>
               </ul>
 
               <div class="project-stack">
@@ -344,12 +291,7 @@
               </div>
 
               <div class="project-links">
-                <a
-                  href="https://licitacionessoaperu.pages.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary btn-sm"
-                >
+                <a href="https://licitacionessoaperu.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                   <span>Abrir App</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -357,20 +299,10 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </a>
-                <a
-                  href="https://mizternox.github.io/PresentacionLicitLens/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary btn-sm"
-                >
+                <a href="https://mizternox.github.io/PresentacionLicitLens/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                   <span>Presentación</span>
                 </a>
-                <a
-                  href="https://github.com/MizterNox/LicitacionesSOAPERU"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-ghost btn-sm"
-                >
+                <a href="https://github.com/MizterNox/LicitacionesSOAPERU" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">
                   <span>Código GitHub</span>
                 </a>
               </div>
@@ -411,13 +343,13 @@
               </div>
               <h3 class="project-title">Shirogram</h3>
               <p class="project-desc">
-                Red social interactiva desarrollada con enfoque en diseño moderno y experiencia fluida. Integra autenticación con <strong>Google y Discord</strong>, publicación de contenido multimedia almacenado en <strong>Cloudflare R2</strong>, base de datos relacional en <strong>Supabase</strong> y herramientas de moderación.
+                Red social interactiva creada con enfoque en diseño moderno y rendimiento fluido. Integra autenticación con <strong>Google y Discord</strong>, almacenamiento multimedia en <strong>Cloudflare R2</strong>, base de datos en <strong>Supabase</strong> y herramientas de moderación.
               </p>
 
               <ul class="project-highlights">
-                <li>Arquitectura moderna con React, TypeScript y Vite lista para producción.</li>
-                <li>Gestión segura de usuarios, perfiles, publicaciones e imágenes en la nube.</li>
-                <li>Validación de flujos reales entre cuentas y despliegue en Cloudflare Pages.</li>
+                <li>Frontend moderno con React, TypeScript y Vite preparado para producción.</li>
+                <li>Gestión completa de perfiles, publicaciones, interacciones e imágenes.</li>
+                <li>Flujos validados entre cuentas reales y despliegue en Cloudflare Pages.</li>
               </ul>
 
               <div class="project-stack">
@@ -429,12 +361,7 @@
               </div>
 
               <div class="project-links">
-                <a
-                  href="https://shirogram.pages.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-primary btn-sm"
-                >
+                <a href="https://shirogram.pages.dev" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
                   <span>Ver Demo</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
@@ -442,234 +369,261 @@
                     <line x1="10" y1="14" x2="21" y2="3"></line>
                   </svg>
                 </a>
-                <a
-                  href="https://github.com/MizterNox/shirogram"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary btn-sm"
-                >
+                <a href="https://github.com/MizterNox/shirogram" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
                   <span>Código GitHub</span>
                 </a>
               </div>
             </div>
           </article>
 
-          <!-- Upcoming Projects Teaser -->
-          <article class="upcoming-card reveal">
-            <div class="upcoming-content">
-              <span class="upcoming-badge">Próximamente · En ideación</span>
-              <h3>Nuevos proyectos Web + Inteligencia Artificial</h3>
-              <p>
-                Actualmente estoy planificando nuevas aplicaciones que integren diseño web creativo con herramientas de IA y automatización. Muy pronto aparecerán aquí y en mi perfil de GitHub.
-              </p>
+          <!-- Compact Upcoming Strip -->
+          <div class="upcoming-strip reveal">
+            <div class="upcoming-left">
+              <span class="upcoming-dot"></span>
+              <p><strong>En ideación:</strong> Nuevos proyectos que combinan desarrollo web creativo con herramientas de Inteligencia Artificial.</p>
             </div>
-            <a
-              href="https://github.com/MizterNox"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline"
-            >
-              <span>Seguir mi GitHub</span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="7" y1="17" x2="17" y2="7"></line>
-                <polyline points="7 7 17 7 17 17"></polyline>
-              </svg>
+            <a href="https://github.com/MizterNox" target="_blank" rel="noopener noreferrer" class="upcoming-link">
+              Explorar GitHub ↗
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Unified Bento Grid: Perfil + Aptitudes + Tech Stack -->
+    <section class="section" id="perfil-stack">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">02 · Perfil &amp; Tech Stack</span>
+          <h2 class="section-title">Cómo trabajo y qué tecnologías domino</h2>
+          <p class="section-subtitle">
+            Combinación de diseño web limpio, lógica de programación y aprendizaje constante en ingeniería de software.
+          </p>
+        </div>
+
+        <div class="bento-grid">
+          <!-- About Card -->
+          <article class="bento-card bento-span-7 spotlight-card reveal">
+            <div class="card-kicker">Sobre mí</div>
+            <h3>Diseño con intención, código con orden</h3>
+            <p>
+              Estudio <strong>Ingeniería de Software con Inteligencia Artificial en SENATI</strong> (5to ciclo) y me especializo en el <strong>desarrollo web</strong>. Disfruto transformar ideas complejas en interfaces claras, rápidas y agradables de usar.
+            </p>
+            <p>
+              En mis prácticas profesionales combino desarrollo de aplicaciones web reales con documentación técnica y trabajo colaborativo, manteniendo siempre una actitud proactiva y orientación al detalle.
+            </p>
+          </article>
+
+          <!-- Soft Skills Card -->
+          <article class="bento-card bento-span-5 spotlight-card reveal" style="--delay: 80ms;">
+            <div class="card-kicker kicker-emerald">Aptitudes clave</div>
+            <h3>Fortalezas en equipo</h3>
+            <div class="soft-skills-grid">
+              <span class="soft-pill">Resolución de problemas</span>
+              <span class="soft-pill">Aprendizaje continuo</span>
+              <span class="soft-pill">Creatividad UI/UX</span>
+              <span class="soft-pill">Trabajo en equipo</span>
+              <span class="soft-pill">Puntualidad</span>
+              <span class="soft-pill">Organización</span>
+              <span class="soft-pill">Orientación al cliente</span>
+            </div>
+          </article>
+
+          <!-- Full-Width Interactive Stack Bento Card -->
+          <article class="bento-card bento-span-12 spotlight-card reveal" style="--delay: 120ms;">
+            <div class="stack-header">
+              <div>
+                <div class="card-kicker kicker-cyan">Tecnologías</div>
+                <h3>Stack técnico principal</h3>
+              </div>
+              <div class="skill-filters" role="tablist" aria-label="Filtrar habilidades">
+                <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todas</button>
+                <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+                <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; IA</button>
+                <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Ecosistema</button>
+              </div>
+            </div>
+
+            <div class="skills-grid" id="skillsGrid">
+              <div class="skill-tile" data-category="frontend">
+                <div class="skill-badge html">HTML</div>
+                <div>
+                  <h4>HTML5</h4>
+                  <p>Semántica, accesibilidad y estructura web limpia.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="frontend">
+                <div class="skill-badge css">CSS</div>
+                <div>
+                  <h4>CSS3 &amp; UI</h4>
+                  <p>Grid, Flexbox, diseño responsivo y microinteracciones.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="frontend">
+                <div class="skill-badge js">JS</div>
+                <div>
+                  <h4>JavaScript</h4>
+                  <p>ES6+, DOM, APIs asíncronas e interactividad moderna.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="frontend">
+                <div class="skill-badge react">React</div>
+                <div>
+                  <h4>React</h4>
+                  <p>Componentes reutilizables, SPAs y estado moderno.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="backend">
+                <div class="skill-badge py">Py</div>
+                <div>
+                  <h4>Python</h4>
+                  <p>Automatización, backend y fundamentos de IA.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="backend">
+                <div class="skill-badge java">Java</div>
+                <div>
+                  <h4>Java</h4>
+                  <p>Programación orientada a objetos y lógica estructurada.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="tools">
+                <div class="skill-badge git">Git</div>
+                <div>
+                  <h4>Git &amp; GitHub</h4>
+                  <p>Control de versiones, ramas y GitHub Pages.</p>
+                </div>
+              </div>
+
+              <div class="skill-tile" data-category="tools">
+                <div class="skill-badge cloud">Cloud</div>
+                <div>
+                  <h4>Supabase &amp; Cloudflare</h4>
+                  <p>PostgreSQL, Auth, almacenamiento R2 y despliegue.</p>
+                </div>
+              </div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Skills Section -->
-    <section class="section" id="habilidades">
-      <div class="container">
-        <div class="section-header reveal">
-          <span class="section-tag">03 · Tech Stack</span>
-          <h2 class="section-title">Tecnologías y herramientas</h2>
-          <p class="section-subtitle">
-            Base sólida en desarrollo web moderno, programación orientada a objetos y herramientas para crear soluciones escalables.
-          </p>
-        </div>
-
-        <div class="skill-filters reveal" role="tablist" aria-label="Filtrar habilidades">
-          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">Todas</button>
-          <button type="button" class="filter-btn" data-filter="frontend" role="tab" aria-selected="false">Frontend &amp; Diseño</button>
-          <button type="button" class="filter-btn" data-filter="backend" role="tab" aria-selected="false">Backend &amp; Lenguajes</button>
-          <button type="button" class="filter-btn" data-filter="tools" role="tab" aria-selected="false">Ecosistema</button>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid">
-          <!-- Core 6 Skills -->
-          <div class="skill-card spotlight-card reveal" data-category="frontend">
-            <div class="skill-badge html">HTML5</div>
-            <div class="skill-info">
-              <h3>HTML5</h3>
-              <p>Estructura semántica, accesibilidad y buenas prácticas SEO.</p>
-            </div>
-            <span class="skill-level">Principal</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="frontend">
-            <div class="skill-badge css">CSS3</div>
-            <div class="skill-info">
-              <h3>CSS3 &amp; Diseño Web</h3>
-              <p>Flexbox, Grid, diseño responsivo, animaciones y UI moderna.</p>
-            </div>
-            <span class="skill-level">Principal</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="frontend">
-            <div class="skill-badge js">JS</div>
-            <div class="skill-info">
-              <h3>JavaScript</h3>
-              <p>ES6+, manipulación del DOM, asincronía e interactividad web.</p>
-            </div>
-            <span class="skill-level">Principal</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="frontend">
-            <div class="skill-badge react">React</div>
-            <div class="skill-info">
-              <h3>React</h3>
-              <p>Componentes reutilizables, SPAs modernas y gestión de estado.</p>
-            </div>
-            <span class="skill-level">Principal</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="backend">
-            <div class="skill-badge py">Py</div>
-            <div class="skill-info">
-              <h3>Python</h3>
-              <p>Automatización, desarrollo backend y fundamentos de IA.</p>
-            </div>
-            <span class="skill-level">Backend / IA</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="backend">
-            <div class="skill-badge java">Java</div>
-            <div class="skill-info">
-              <h3>Java</h3>
-              <p>Programación orientada a objetos y lógica de software estructurada.</p>
-            </div>
-            <span class="skill-level">Software</span>
-          </div>
-
-          <!-- Ecosystem Skills -->
-          <div class="skill-card spotlight-card reveal" data-category="tools">
-            <div class="skill-badge git">Git</div>
-            <div class="skill-info">
-              <h3>Git &amp; GitHub</h3>
-              <p>Control de versiones, ramas, colaboración y GitHub Pages.</p>
-            </div>
-            <span class="skill-level">Flujo</span>
-          </div>
-
-          <div class="skill-card spotlight-card reveal" data-category="tools">
-            <div class="skill-badge cloud">Cloud</div>
-            <div class="skill-info">
-              <h3>Supabase &amp; Cloudflare</h3>
-              <p>Bases de datos, autenticación, almacenamiento R2 y despliegue web.</p>
-            </div>
-            <span class="skill-level">Despliegue</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Experience & Education Timeline (CV Style) -->
+    <!-- 03. Trajectory: 2-Column Visual CV -->
     <section class="section" id="trayectoria">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-tag">04 · Trayectoria</span>
+          <span class="section-tag">03 · Trayectoria &amp; CV</span>
           <h2 class="section-title">Experiencia laboral y formación</h2>
           <p class="section-subtitle">
-            Combinando formación técnica continua con experiencia real en soporte, atención al cliente y desarrollo web.
+            Vista rápida estilo CV moderno: experiencia práctica a la izquierda, formación y descarga de CV a la derecha.
           </p>
         </div>
 
-        <div class="timeline">
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-head">
-                <span class="timeline-date">Diciembre 2025 – Actual</span>
-                <span class="timeline-type">Experiencia</span>
+        <div class="cv-columns">
+          <!-- Left Column: Experience -->
+          <div class="cv-col reveal">
+            <h3 class="col-heading">Experiencia Laboral</h3>
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-card spotlight-card">
+                  <span class="timeline-date">Diciembre 2025 – Actual</span>
+                  <h4>Estudiante en Prácticas · Desarrollo Web &amp; TI</h4>
+                  <p class="timeline-org">SOAPERU S.R.L. · Chiclayo, Perú</p>
+                  <ul class="timeline-list">
+                    <li>Desarrollo de <strong>LicitLens</strong>, plataforma web para análisis y filtrado de licitaciones públicas.</li>
+                    <li>Gestión eficiente de requerimientos técnicos e informes periódicos del área.</li>
+                  </ul>
+                </div>
               </div>
-              <h3>Estudiante en Prácticas · Desarrollo Web &amp; TI</h3>
-              <p class="timeline-org">SOAPERU S.R.L. · Chiclayo, Perú</p>
-              <ul class="timeline-list">
-                <li>Desarrollo de <strong>LicitLens</strong>, plataforma web para análisis y filtrado de licitaciones públicas en Perú.</li>
-                <li>Gestión eficiente de las tareas técnicas asignadas por el área superior.</li>
-                <li>Elaboración de informes, documentación y reportes del área de trabajo.</li>
-              </ul>
+
+              <div class="timeline-item">
+                <div class="timeline-dot timeline-dot-muted"></div>
+                <div class="timeline-card spotlight-card">
+                  <span class="timeline-date">Experiencia previa</span>
+                  <h4>Auxiliar de Soporte Técnico</h4>
+                  <p class="timeline-org">Área de Informática y Soporte</p>
+                  <ul class="timeline-list">
+                    <li>Diagnóstico y resolución de incidencias de hardware y software, y mantenimiento operativo.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-dot timeline-dot-muted"></div>
+                <div class="timeline-card spotlight-card">
+                  <span class="timeline-date">Experiencia previa</span>
+                  <h4>Responsable de Atención al Cliente</h4>
+                  <p class="timeline-org">Gestión y Servicio al Cliente</p>
+                  <ul class="timeline-list">
+                    <li>Atención personalizada, comunicación efectiva y solución ágil de consultas.</li>
+                  </ul>
+                </div>
+              </div>
             </div>
           </div>
 
-          <div class="timeline-item reveal">
-            <div class="timeline-dot timeline-dot-cyan"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-head">
-                <span class="timeline-date">Agosto 2024 – En curso</span>
-                <span class="timeline-type type-edu">Formación</span>
-              </div>
-              <h3>Ingeniería de Software con Inteligencia Artificial</h3>
-              <p class="timeline-org">SENATI · Servicio Nacional de Adiestramiento en Trabajo Industrial (5to Ciclo)</p>
-              <ul class="timeline-list">
-                <li>Formación intensiva en desarrollo web, programación (JavaScript, Python, Java) y bases de datos.</li>
-                <li>Aplicación práctica de metodologías de ingeniería de software y fundamentos de IA.</li>
-              </ul>
-            </div>
-          </div>
+          <!-- Right Column: Education + Languages + CV Card -->
+          <div class="cv-col cv-side-stack reveal" style="--delay: 100ms;">
+            <h3 class="col-heading">Formación &amp; Resumen CV</h3>
 
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-head">
-                <span class="timeline-date">Experiencia previa</span>
-                <span class="timeline-type">Experiencia</span>
-              </div>
-              <h3>Auxiliar de Soporte Técnico</h3>
-              <p class="timeline-org">Área de Informática y Soporte</p>
-              <ul class="timeline-list">
-                <li>Diagnóstico y resolución de incidencias informáticas de hardware y software.</li>
-                <li>Apoyo técnico continuo a usuarios y mantenimiento preventivo de equipos.</li>
-              </ul>
-            </div>
-          </div>
+            <article class="side-card spotlight-card">
+              <span class="timeline-date">Agosto 2024 – Actual</span>
+              <h4>Ingeniería de Software con IA</h4>
+              <p class="timeline-org">SENATI · Chiclayo, Lambayeque</p>
+              <p class="side-desc">
+                Cursando el <strong>5to Ciclo</strong>. Formación técnica en desarrollo web, programación (JavaScript, Python, Java), bases de datos e Inteligencia Artificial aplicada.
+              </p>
+            </article>
 
-          <div class="timeline-item reveal">
-            <div class="timeline-dot"></div>
-            <div class="timeline-card spotlight-card">
-              <div class="timeline-head">
-                <span class="timeline-date">Experiencia previa</span>
-                <span class="timeline-type">Experiencia</span>
-              </div>
-              <h3>Responsable de Atención al Cliente</h3>
-              <p class="timeline-org">Gestión y Servicio al Cliente</p>
-              <ul class="timeline-list">
-                <li>Atención directa y orientación personalizada para resolver requerimientos con rapidez.</li>
-                <li>Desarrollo de habilidades clave de comunicación, empatía y trabajo organizado bajo presión.</li>
+            <article class="side-card spotlight-card">
+              <div class="card-kicker kicker-cyan">Idiomas &amp; Ubicación</div>
+              <ul class="mini-list">
+                <li><strong>Español:</strong> Idioma nativo</li>
+                <li><strong>Inglés:</strong> Lectura de documentación técnica</li>
+                <li><strong>Ubicación:</strong> Chiclayo, Perú (Presencial / Remoto)</li>
               </ul>
-            </div>
+            </article>
+
+            <article class="cv-cta-card spotlight-card">
+              <div class="card-kicker">Currículum en 1 página</div>
+              <h4>¿Necesitas mi CV en PDF?</h4>
+              <p class="side-desc">
+                Versión limpia y optimizada para filtros ATS, lista para descargar o revisar directamente en tu navegador.
+              </p>
+              <div class="cv-cta-actions">
+                <a href="assets/CV-Jared-Valerio.pdf" download="CV-Jared-Valerio.pdf" class="btn btn-primary btn-sm">
+                  Descargar PDF
+                </a>
+                <a href="cv.html" class="btn btn-secondary btn-sm">
+                  Ver online ↗
+                </a>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- 04. Contact Section -->
     <section class="section" id="contacto">
       <div class="container">
         <div class="contact-wrapper spotlight-card reveal">
           <div class="contact-header">
-            <span class="section-tag">05 · Contacto</span>
-            <h2 class="section-title">¿Trabajamos juntos?</h2>
+            <span class="section-tag">04 · Contacto</span>
+            <h2 class="section-title">¿Conversamos sobre un proyecto o prácticas?</h2>
             <p class="section-subtitle">
-              Estoy abierto a oportunidades de prácticas, proyectos web freelance y colaboraciones tecnológicas. Escríbeme por el canal que prefieras.
+              Escríbeme por el canal que te resulte más cómodo. Respondo rápido.
             </p>
           </div>
 
           <div class="contact-grid">
-            <!-- Email -->
             <div class="contact-card">
               <div class="contact-icon">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -681,18 +635,11 @@
                 <span class="contact-label">Correo electrónico</span>
                 <a href="mailto:jaredvalerio2006@gmail.com" class="contact-value">jaredvalerio2006@gmail.com</a>
               </div>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="jaredvalerio2006@gmail.com"
-                data-label="Correo copiado"
-                title="Copiar correo"
-              >
+              <button type="button" class="copy-btn" data-copy="jaredvalerio2006@gmail.com" data-label="Correo copiado">
                 Copiar
               </button>
             </div>
 
-            <!-- WhatsApp -->
             <a
               href="https://wa.me/51943718943?text=Hola%20Jared%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20conversar%20contigo."
               target="_blank"
@@ -711,7 +658,6 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
 
-            <!-- GitHub -->
             <a
               href="https://github.com/MizterNox"
               target="_blank"
@@ -730,7 +676,6 @@
               <span class="contact-arrow" aria-hidden="true">↗</span>
             </a>
 
-            <!-- Discord -->
             <div class="contact-card">
               <div class="contact-icon icon-discord">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -741,13 +686,7 @@
                 <span class="contact-label">Discord</span>
                 <span class="contact-value" id="discordHandle">mizternox</span>
               </div>
-              <button
-                type="button"
-                class="copy-btn"
-                data-copy="mizternox"
-                data-label="Usuario de Discord copiado"
-                title="Copiar usuario de Discord"
-              >
+              <button type="button" class="copy-btn" data-copy="mizternox" data-label="Usuario de Discord copiado">
                 Copiar
               </button>
             </div>
