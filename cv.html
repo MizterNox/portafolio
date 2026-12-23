@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV · Jared Peter Valerio López</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    @page {
+      size: A4;
+      margin: 0;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    :root {
+      --ink: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --accent: #3730a3;
+      --accent-soft: #eef2ff;
+      --accent-border: #c7d2fe;
+      --line: #e2e8f0;
+      --bg: #ffffff;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #e2e8f0;
+      color: var(--ink);
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      font-size: 9.5pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      max-height: 297mm;
+      margin: 16px auto;
+      background: var(--bg);
+      padding: 13mm 15mm 12mm;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      overflow: hidden;
+    }
+
+    @media print {
+      html,
+      body {
+        background: #ffffff;
+      }
+      .page {
+        margin: 0;
+        box-shadow: none;
+        width: 210mm;
+        height: 297mm;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+
+    .print-bar {
+      width: 210mm;
+      margin: 14px auto 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      color: #334155;
+    }
+
+    .print-bar button,
+    .print-bar a {
+      background: #3730a3;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .print-bar a {
+      background: #334155;
+    }
+
+    /* Header */
+    .cv-header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 10px;
+    }
+
+    .name-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 21pt;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .location-pill {
+      font-size: 8.6pt;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .headline {
+      margin: 4px 0 8px;
+      font-size: 10.6pt;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 8.6pt;
+      color: var(--muted);
+    }
+
+    .contact-row a {
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contact-row span.sep {
+      color: #cbd5e1;
+    }
+
+    /* Sections */
+    .cv-section {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 10pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 3px;
+    }
+
+    .summary {
+      margin: 0;
+      color: #1e293b;
+      text-align: justify;
+    }
+
+    /* Skills Grid */
+    .skills-table {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      row-gap: 4px;
+      column-gap: 10px;
+      font-size: 9pt;
+    }
+
+    .skill-cat {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .skill-val {
+      color: #334155;
+    }
+
+    /* Entries */
+    .entry {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .entry + .entry {
+      margin-top: 5px;
+    }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .entry-title .org {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .entry-date {
+      font-size: 8.5pt;
+      font-weight: 600;
+      color: var(--soft);
+      white-space: nowrap;
+    }
+
+    .entry-meta {
+      font-size: 8.4pt;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .entry-meta a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    ul.bullets {
+      margin: 2px 0 0;
+      padding-left: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      color: #1e293b;
+    }
+
+    ul.bullets li::marker {
+      color: var(--accent);
+    }
+
+    /* Two-column footer for Education + Languages/Soft Skills */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 16px;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .pill {
+      font-size: 8.2pt;
+      font-weight: 500;
+      color: #1e293b;
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .lang-line {
+      margin: 2px 0 0;
+      font-size: 8.9pt;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+  <div class="print-bar no-print">
+    <a href="index.html">← Volver al Portafolio</a>
+    <button type="button" onclick="window.print()">Guardar como PDF / Imprimir</button>
+  </div>
+
+  <main class="page">
+    <!-- Header -->
+    <header class="cv-header">
+      <div class="name-row">
+        <h1>Jared Peter Valerio López</h1>
+        <span class="location-pill">Chiclayo, Lambayeque · Perú</span>
+      </div>
+      <div class="headline">Desarrollador Web · Estudiante de Ingeniería de Software con IA (5to Ciclo)</div>
+      <div class="contact-row">
+        <a href="mailto:jaredvalerio2006@gmail.com">jaredvalerio2006@gmail.com</a>
+        <span class="sep">|</span>
+        <a href="https://wa.me/51943718943">+51 943 718 943</a>
+        <span class="sep">|</span>
+        <a href="https://mizternox.github.io/portafolio/">mizternox.github.io/portafolio</a>
+        <span class="sep">|</span>
+        <a href="https://github.com/MizterNox">github.com/MizterNox</a>
+      </div>
+    </header>
+
+    <!-- Professional Summary -->
+    <section class="cv-section">
+      <h2 class="section-title">Perfil Profesional</h2>
+      <p class="summary">
+        Estudiante de 5to ciclo de <strong>Ingeniería de Software con Inteligencia Artificial en SENATI</strong>, enfocado en el <strong>desarrollo web full-stack y diseño de interfaces modernas</strong>. Experiencia creando aplicaciones web reales en producción (como <strong>LicitLens</strong> y <strong>Shirogram</strong>), combinando creatividad visual con buenas prácticas técnicas. Proactivo, organizado, con rápida capacidad de aprendizaje y orientación a resultados en equipo.
+      </p>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="cv-section">
+      <h2 class="section-title">Habilidades Técnicas</h2>
+      <div class="skills-table">
+        <div class="skill-cat">Frontend &amp; Diseño:</div>
+        <div class="skill-val">HTML5, CSS3, JavaScript (ES6+), React, TypeScript, Tailwind CSS, Diseño Web Responsivo (UI/UX)</div>
+        <div class="skill-cat">Backend &amp; Datos:</div>
+        <div class="skill-val">Python, Java (POO), Node.js, Express, SQL / PostgreSQL, Supabase, APIs REST</div>
+        <div class="skill-cat">Herramientas &amp; Cloud:</div>
+        <div class="skill-val">Git, GitHub, GitHub Pages, Cloudflare Pages, Cloudflare R2, Vite</div>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="cv-section">
+      <h2 class="section-title">Proyectos Destacados</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">LicitLens — Plataforma Web de Análisis de Licitaciones <span class="org">· SOAPERU S.R.L.</span></h3>
+          <span class="entry-date">2026 · En producción</span>
+        </div>
+        <div class="entry-meta">
+          React, JavaScript, Vite, Tailwind CSS, Node.js, PostgreSQL ·
+          <a href="https://licitacionessoaperu.pages.dev">licitacionessoaperu.pages.dev</a> ·
+          <a href="https://github.com/MizterNox/LicitacionesSOAPERU">github.com/MizterNox/LicitacionesSOAPERU</a>
+        </div>
+        <ul class="bullets">
+          <li>Desarrollé una aplicación web full-stack para consultar procesos de contratación pública en Perú, filtrarlos y calcular su afinidad con servicios tecnológicos mediante reglas automatizadas.</li>
+          <li>Implementé la interfaz web responsiva, la API REST con persistencia en PostgreSQL y una presentación ejecutiva interactiva para facilitar la toma de decisiones del equipo.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Shirogram — Aplicación Web Social Full-Stack</h3>
+          <span class="entry-date">2026 · MVP publicado</span>
+        </div>
+        <div class="entry-meta">
+          React, TypeScript, Vite, Tailwind CSS, Supabase, Cloudflare R2 ·
+          <a href="https://shirogram.pages.dev">shirogram.pages.dev</a> ·
+          <a href="https://github.com/MizterNox/shirogram">github.com/MizterNox/shirogram</a>
+        </div>
+        <ul class="bullets">
+          <li>Diseñé y construí una red social interactiva con autenticación multi-proveedor (Google y Discord), gestión de publicaciones, almacenamiento multimedia en Cloudflare R2 y base de datos SQL en Supabase.</li>
+          <li>Implementé flujos de moderación, validación entre cuentas reales y despliegue continuo en Cloudflare Pages.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="cv-section">
+      <h2 class="section-title">Experiencia Laboral</h2>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Estudiante en Prácticas — Desarrollo Web &amp; TI <span class="org">· SOAPERU S.R.L.</span></h3>
+          <span class="entry-date">Dic 2025 – Actual</span>
+        </div>
+        <ul class="bullets">
+          <li>Diseño y desarrollo de soluciones web internas para la empresa, liderando la creación de la plataforma <strong>LicitLens</strong>.</li>
+          <li>Gestión y ejecución de tareas técnicas asignadas por el área, garantizando entregas ordenadas y puntuales.</li>
+          <li>Elaboración de informes técnicos, documentación y reportes periódicos de avance del área de trabajo.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Auxiliar de Soporte Técnico</h3>
+          <span class="entry-date">Experiencia previa</span>
+        </div>
+        <ul class="bullets">
+          <li>Diagnóstico y resolución de incidencias informáticas de hardware y software, brindando asistencia operativa continua a usuarios.</li>
+        </ul>
+      </article>
+
+      <article class="entry">
+        <div class="entry-head">
+          <h3 class="entry-title">Responsable de Atención al Cliente</h3>
+          <span class="entry-date">Experiencia previa</span>
+        </div>
+        <ul class="bullets">
+          <li>Atención directa y orientación a clientes, resolviendo consultas con rapidez y fortaleciendo habilidades de comunicación efectiva y organización.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- Education & Complementary Info -->
+    <div class="bottom-grid">
+      <section class="cv-section">
+        <h2 class="section-title">Formación Académica</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <h3 class="entry-title">Ingeniería de Software con IA</h3>
+            <span class="entry-date">Ago 2024 – Actual</span>
+          </div>
+          <div class="entry-meta">SENATI · Servicio Nacional de Adiestramiento en Trabajo Industrial</div>
+          <p class="lang-line"><strong>5to Ciclo</strong> · Sede Chiclayo, Lambayeque, Perú.</p>
+        </article>
+        <p class="lang-line"><strong>Idiomas:</strong> Español (Nativo) · Inglés (Lectura de documentación técnica)</p>
+      </section>
+
+      <section class="cv-section">
+        <h2 class="section-title">Aptitudes Clave</h2>
+        <div class="pill-list">
+          <span class="pill">Resolución de problemas</span>
+          <span class="pill">Aprendizaje continuo</span>
+          <span class="pill">Trabajo en equipo</span>
+          <span class="pill">Puntualidad y responsabilidad</span>
+          <span class="pill">Organización</span>
+          <span class="pill">Orientación al cliente</span>
+          <span class="pill">Creatividad UI/UX</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
